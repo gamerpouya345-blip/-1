@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>گردونه شانس</title>
+<style>
+body { background:#111; color:#fff; font-family:tahoma; text-align:center; padding:30px; }
+h1 { margin-bottom:30px; }
+#wheel { width:200px; height:200px; border:10px solid gold; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:50px; margin:0 auto 20px auto; cursor:pointer; transition: transform 4s cubic-bezier(0.25, 1, 0.5, 1); }
+button { padding:10px 20px; border-radius:8px; border:none; font-size:16px; cursor:pointer; }
+#result { margin-top:20px; font-size:18px; }
+</style>
+</head>
+<body>
+
+<h1>🎡 گردونه شانس</h1>
+<div id="wheel">🎁</div>
+<button onclick="spinWheel()">چرخاندن گردونه</button>
+<p id="result"></p>
+
+<script>
+let spinning=false;
+function spinWheel(){
+  if(spinning) return;
+  spinning=true;
+  const wheel=document.getElementById("wheel");
+  const result=document.getElementById("result");
+  const rotation=360*5+Math.floor(Math.random()*360);
+  wheel.style.transform=`rotate(${rotation}deg)`;
+  setTimeout(()=>{
+    const win=Math.random()<0.3;
+    if(win){ result.innerHTML="🎉 برنده شدی!<br>برای دریافت کانفیگ رایگان به پی‌وی پیام بده"; }
+    else { result.innerText="❌ این بار برنده نشدی، ۲۴ ساعت بعد دوباره امتحان کن"; }
+    spinning=false;
+  },4000);
+}
+</script>
+
+</body>
+</html>
